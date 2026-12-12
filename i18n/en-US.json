@@ -1,0 +1,143 @@
+{
+  "common": {
+    "on": "on",
+    "off": "off",
+    "yes": "yes",
+    "no": "no",
+    "unknown": "unknown"
+  },
+  "cmd": {
+    "help": "Shipyard Neo sandbox manager\n\n/sbm status                          Health, sandbox counts, GC state\n/sbm ls [status] [page]              List sandboxes (idle/starting/ready/failed/expired, all for no filter)\n/sbm info <sandbox_id>               Detail plus container health\n/sbm new [profile] [ttl] [alias]     Create a sandbox (defaults come from the instance, alias is one word)\n/sbm stop <sandbox_id>               Stop containers, keep the workspace\n/sbm rm <sandbox_id>                 Delete sandbox and its managed cargo\n/sbm ttl <sandbox_id> <secs>         Extend the absolute TTL\n/sbm keepalive <sandbox_id>          Reset the idle timer (TTL unchanged)\n/sbm profiles                        List profiles\n/sbm history <sandbox_id> [count]    Recent executions\n/sbm gc status                       Show GC state\n/sbm gc run [tasks] [include_idle]   Run GC; include_idle=true also reclaims live sessions\n\nAll commands are administrator-only by default. In WebUI -> Extensions -> Handlers -> Commands you can switch the /sbm subcommands, /sbsh and /sbpy to Everyone (applies to all profiles). Console: WebUI -> Plugins -> Shipyard Neo sandbox manager.\\n\\nQuick exec\\n/sbsh <command>                Run shell in this session's sandbox\\n/sbpy <code>                   Run Python in this session's sandbox",
+    "status": {
+      "title": "Shipyard Neo · {endpoint}",
+      "health_ok": "healthy in {latency}ms",
+      "health_fail": "unreachable ({detail})",
+      "counts": "sandboxes: {total} ({counts})",
+      "gc": "GC: {enabled}, running: {running}, interval {interval}s",
+      "instance": "config source: {source}, token source: {token_source}"
+    },
+    "ls": {
+      "title": "Sandboxes ({count}, page {page})",
+      "row": "· {alias}  [{id}]  {status}  {profile}  {ttl} left",
+      "empty": "No sandbox matches.",
+      "more": "More: /sbm ls {status} {page}"
+    },
+    "info": {
+      "title": "Sandbox {id}",
+      "alias": "alias: {alias}",
+      "status": "status: {status}, profile: {profile}",
+      "cargo": "workspace: {cargo}",
+      "capabilities": "capabilities: {capabilities}",
+      "expires": "TTL left: {ttl}",
+      "idle": "idle reclaim: {idle}",
+      "container": "· {name} ({type}) {status} v{version} healthy: {healthy}"
+    },
+    "new": {
+      "created": "Created {id} ({alias})\nprofile: {profile}, status: {status}, TTL left: {ttl}"
+    },
+    "stop": {
+      "done": "Stopped {id}; status is now {status}. Workspace data is preserved."
+    },
+    "rm": {
+      "done": "Deleted {id}."
+    },
+    "ttl": {
+      "done": "Extended {id}; it now has {ttl} left."
+    },
+    "keepalive": {
+      "done": "Reset the idle timer for {id}; idle reclaim in {idle}. TTL is unchanged."
+    },
+    "profiles": {
+      "title": "Profiles ({count})",
+      "line": "· {id}  capabilities: {capabilities}  idle {idle}s",
+      "empty": "No profiles available."
+    },
+    "gc": {
+      "status": "GC: {enabled}, running: {running}, interval {interval}s",
+      "done": "GC finished: {cleaned} cleaned, {errors} errors, {duration}ms."
+    },
+    "umo": "Current session UMO:\\n{umo}\\nPlatform: {platform}\\nPut it into alert_umo to receive inspection alerts here.",
+    "history": {
+      "title": "Recent executions for {id} ({total} total)",
+      "line": "· {time} [{source}] {type} ok={result} {ms}ms {desc}",
+      "empty": "No executions recorded for {id} yet.",
+      "source": {
+        "agent": "agent/other",
+        "manager": "console",
+        "chat": "chat"
+      }
+    }
+  },
+  "error": {
+    "not_found": "Resource not found or not visible to this token.",
+    "unauthorized": "Authentication failed; check the Bay access token.",
+    "forbidden": "This token lacks permission.",
+    "validation_error": "Invalid request parameters.",
+    "invalid_path": "Invalid path: it must be relative to /workspace and must not contain '..'.",
+    "capability_not_supported": "This profile does not support {capability} (available: {available}).",
+    "conflict": "State conflict; the operation cannot complete.",
+    "sandbox_expired": "The sandbox expired and cannot be revived.",
+    "sandbox_ttl_infinite": "This sandbox has an infinite TTL; nothing to extend.",
+    "file_not_found": "That file does not exist in the workspace.",
+    "quota_exceeded": "Quota or rate limit exceeded.",
+    "session_not_ready": "The session is still starting; retry shortly.",
+    "ship_error": "Ship runtime error.",
+    "timeout": "The operation timed out.",
+    "internal_error": "Internal error.",
+    "network_error": "Cannot reach Bay at {endpoint}.",
+    "too_large": "Content exceeds the configured size limit.",
+    "read_only": "The manager is read-only; the write was rejected.",
+    "not_configured": "No Bay access token is configured.",
+    "upload_intent_invalid": "The upload token is invalid or expired.",
+    "upload_chunk_invalid": "The upload chunks are out of order or incomplete.",
+    "idle_session_requires_confirmation": "Reclaiming idle sessions requires explicit confirmation (include_idle=true).",
+    "job_not_found": "Job not found or expired.",
+    "stale_file": "The file changed since it was opened; reopen before saving.",
+    "not_text": "This file is not UTF-8 text and cannot be opened in the editor."
+  },
+  "hint": {
+    "not_found": "Check the ID, or whether the token owns that resource.",
+    "unauthorized": "Set the token in the plugin config or in AstrBot's Shipyard Neo settings.",
+    "forbidden": "Use a token with the required rights, or review Bay's allow_anonymous setting.",
+    "validation_error": "Check required fields, ranges, and formats.",
+    "invalid_path": "Use a relative path such as reports/out.txt.",
+    "capability_not_supported": "Switch to a profile that provides it, e.g. browser-python.",
+    "conflict": "Refresh and retry; release references first if the resource is still in use.",
+    "sandbox_expired": "Create a new sandbox and point it at the original cargo to reuse the data.",
+    "sandbox_ttl_infinite": "This sandbox never expires; no action needed.",
+    "file_not_found": "Refresh the directory listing and retry.",
+    "quota_exceeded": "Reduce concurrency or retry later.",
+    "session_not_ready": "Cold starts take a few seconds; retry shortly.",
+    "ship_error": "Check Bay logs and Ship runtime health.",
+    "timeout": "Shorten the task or raise the timeout (300s max).",
+    "internal_error": "Check AstrBot and Bay logs for the matching request_id.",
+    "network_error": "Confirm Bay is running, reachable, and resolvable on the Docker network.",
+    "too_large": "Download large files instead, or raise the limit in the plugin config.",
+    "read_only": "Turn off read-only mode in the plugin config.",
+    "not_configured": "Set endpoint and access_token, or make credentials.json discoverable.",
+    "idle_session_requires_confirmation": "Make sure no Agent task is running, then set include_idle to true.",
+    "job_not_found": "Results are kept for 30 minutes; resubmit the job.",
+    "stale_file": "Reload the file before saving so agent writes are not overwritten.",
+    "upload_intent_invalid": "Upload tokens last 5 minutes; pick the file again.",
+    "upload_chunk_invalid": "Pick the file again to restart the chunked upload; retry after a dropped connection.",
+    "not_text": "Download images, archives, executables, and open them with a local tool."
+  },
+  "alert": {
+    "header": "Shipyard Neo inspection ({time}) found {count} alert(s)",
+    "ttl": "{count} sandbox(es) expire within {minutes} minutes: {items}",
+    "idle": "{count} sandbox(es) idle far beyond their idle timeout: {items}",
+    "health": "{count} sandbox(es) report unhealthy containers: {items}",
+    "gc": "GC status query failed: {detail}"
+  },
+  "cmdext": {
+    "usage_shell": "Usage: /sbsh <command>\\nRuns a shell command in this session's sandbox, e.g. /sbsh ls -la",
+    "usage_python": "Usage: /sbpy <code>\\nRuns Python in this session's sandbox, e.g. /sbpy print(1+1)",
+    "no_binding": "This session has no sandbox yet. Let the Agent use one in this session first (for example ask it to run a command), then retry.",
+    "not_ready": "This session's sandbox is not ready yet (booter={booter}). Retry shortly or check the Bay log.",
+    "header": "{status} {kind} · exit {code} · {ms}ms · {sandbox}",
+    "ok": "✓ ok",
+    "failed": "✗ failed",
+    "empty": "(no output)",
+    "truncated": "… ({count} chars hidden; see execution history in the console)"
+  }
+}

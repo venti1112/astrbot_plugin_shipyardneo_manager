@@ -1,0 +1,105 @@
+{
+  "endpoint": {
+    "type": "string",
+    "description": "Bay API 地址",
+    "default": "",
+    "hint": "留空时自动使用 AstrBot「Shipyard Neo」配置中的地址，再回退到 http://127.0.0.1:8114。"
+  },
+  "access_token": {
+    "type": "string",
+    "description": "Bay 访问令牌",
+    "default": "",
+    "secret": true,
+    "hint": "留空时依次使用 AstrBot 配置与 credentials.json。"
+  },
+  "default_profile": {
+    "type": "string",
+    "description": "默认 Profile",
+    "default": "python-default"
+  },
+  "default_ttl": {
+    "type": "int",
+    "description": "默认 TTL（秒）",
+    "default": 3600,
+    "hint": "0 表示永不过期。"
+  },
+  "request_timeout": {
+    "type": "float",
+    "description": "请求超时（秒）",
+    "default": 20.0
+  },
+  "connect_timeout": {
+    "type": "float",
+    "description": "连接超时（秒）",
+    "default": 5.0
+  },
+  "page_size": {
+    "type": "int",
+    "description": "每页条数",
+    "default": 20
+  },
+  "max_text_kb": {
+    "type": "int",
+    "description": "文本编辑器上限（KB）",
+    "default": 1024
+  },
+  "max_upload_mb": {
+    "type": "int",
+    "description": "上传上限（MB）",
+    "default": 32
+  },
+  "read_only": {
+    "type": "bool",
+    "description": "只读模式",
+    "default": false,
+    "hint": "开启后控制台与命令只允许查询。"
+  },
+  "default_locale": {
+    "type": "string",
+    "description": "默认语言",
+    "default": "zh-CN"
+  },
+  "instances": {
+    "type": "text",
+    "description": "多实例配置（兼容）",
+    "default": "",
+    "hint": "推荐在插件「设置 → 实例管理」中图形化配置；此处 JSON 数组保留作为兼容/预置：[{\"id\":\"local\",\"label\":\"本机\",\"endpoint\":\"http://...\",\"access_token\":\"...\"}]。留空则使用自动发现与单一实例。"
+  },
+  "janitor_enabled": {
+    "type": "bool",
+    "description": "启用后台巡检",
+    "default": false,
+    "hint": "只读巡检，不会自动删除沙箱。"
+  },
+  "janitor_interval": {
+    "type": "int",
+    "description": "巡检周期（秒）",
+    "default": 300
+  },
+  "alert_umo": {
+    "type": "string",
+    "description": "告警推送会话 UMO",
+    "default": "",
+    "hint": "留空则只在「运维」页展示告警。"
+  },
+  "alert_ttl_seconds": {
+    "type": "int",
+    "description": "TTL 预警阈值（秒）",
+    "default": 600
+  },
+  "alert_idle_seconds": {
+    "type": "int",
+    "description": "空闲孤儿阈值（秒）",
+    "default": 1800
+  },
+  "alert_cooldown_seconds": {
+    "type": "int",
+    "description": "同类告警冷却（秒）",
+    "default": 21600
+  },
+  "audit_max_mb": {
+    "type": "int",
+    "description": "审计日志上限（MB）",
+    "default": 5
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shipyard Neo 沙箱管理器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit&family=Noto+Sans:wght@100..900&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1>Shipyard Neo 沙箱管理器</h1>
+        <select id="instance" style="display: none" title="切换 Bay 实例"></select>
+        <span class="badge"><span id="health" class="dot"></span><span id="health-text">连接中…</span></span>
+        <div class="spacer"></div>
+        <button id="refresh" type="button" class="ghost">刷新</button>
+      </header>
+      <div class="layout">
+        <nav id="nav" class="sidebar"></nav>
+        <main id="main" class="main"></main>
+      </div>
+    </div>
+    <div id="busy" class="busy" role="status" hidden>
+      <span class="spinner"></span>处理中…
+    </div>
+    <div id="toasts"></div>
+    <script>
+      (function () {
+        var shown = false;
+        function fatal(title, detail) {
+          if (shown || window.__neoStarted) return;
+          shown = true;
+          var main = document.getElementById("main");
+          if (!main) return;
+          var box = document.createElement("div");
+          box.className = "card";
+          var h = document.createElement("h3");
+          h.textContent = title;
+          var pre = document.createElement("pre");
+          pre.className = "console";
+          pre.textContent = detail;
+          var tip = document.createElement("div");
+          tip.className = "hint";
+          tip.textContent =
+            "请刷新页面重试；若仍然失败，请到 AstrBot 日志中查看插件报错。";
+          box.appendChild(h);
+          box.appendChild(pre);
+          box.appendChild(tip);
+          main.replaceChildren(box);
+        }
+        window.__neoFatal = fatal;
+        window.addEventListener(
+          "error",
+          function (event) {
+            var target = event.target;
+            if (target && target.tagName === "SCRIPT") {
+              fatal("控制台资源加载失败", "无法加载：" + (target.src || "(内联脚本)"));
+              return;
+            }
+            fatal(
+              "控制台运行出错",
+              (event.message || "未知错误") +
+                "\n" +
+                (event.filename || "") +
+                ":" +
+                (event.lineno || 0) +
+                ":" +
+                (event.colno || 0),
+            );
+          },
+          true,
+        );
+        window.addEventListener("unhandledrejection", function (event) {
+          var reason = event.reason;
+          fatal(
+            "控制台初始化失败",
+            reason && reason.stack ? reason.stack : String(reason),
+          );
+        });
+        window.setTimeout(function () {
+          if (window.__neoStarted) return;
+          fatal(
+            "控制台加载超时",
+            "10 秒内没有完成初始化。\n" +
+              "请刷新页面重试；若仍然失败，请到 AstrBot 日志中查看插件报错。",
+          );
+        }, 10000);
+      })();
+    </script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

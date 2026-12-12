@@ -1,0 +1,143 @@
+{
+  "common": {
+    "on": "开启",
+    "off": "关闭",
+    "yes": "是",
+    "no": "否",
+    "unknown": "未知"
+  },
+  "cmd": {
+    "help": "Shipyard Neo 沙箱管理器\n\n/sbm status                          健康、沙箱计数、GC 状态\n/sbm ls [状态] [页码]               沙箱列表（状态：idle/starting/ready/failed/expired，all 表示全部）\n/sbm info <沙箱ID>                  沙箱详情与容器健康\n/sbm new [profile] [ttl] [alias]    创建沙箱（profile/ttl 默认取实例设置，alias 为单个词）\n/sbm stop <沙箱ID>                  停止容器（保留工作区）\n/sbm rm <沙箱ID>                   删除沙箱（级联删除托管存储）\n/sbm ttl <沙箱ID> <秒>              延长 TTL\n/sbm keepalive <沙箱ID>             重置空闲计时（不延长 TTL）\n/sbm profiles                       可用 Profile\n/sbm history <沙箱ID> [条数]        最近执行记录\n/sbm gc status                      查看 GC\n/sbm gc run [任务] [include_idle]   执行 GC；include_idle=true 才会回收空闲会话\n\n所有命令默认仅管理员可用；可在 WebUI「插件 → 管理行为 → 指令」中把 /sbm 各子命令、/sbsh、/sbpy 改为「所有人」等权限（对所有配置文件生效）。控制台入口：WebUI → 插件 → Shipyard Neo 沙箱管理器。\\n\\n快捷执行\\n/sbsh <命令>                    在当前会话的沙箱执行 shell\\n/sbpy <代码>                    在当前会话的沙箱执行 Python",
+    "status": {
+      "title": "Shipyard Neo · {endpoint}",
+      "health_ok": "健康 {latency}ms",
+      "health_fail": "不可达（{detail}）",
+      "counts": "沙箱共 {total} 个：{counts}",
+      "gc": "GC：{enabled}，运行中：{running}，周期 {interval}s",
+      "instance": "配置来源：{source}，令牌来源：{token_source}"
+    },
+    "ls": {
+      "title": "沙箱列表（{count} 个，第 {page} 页）",
+      "row": "· {alias}  [{id}]  {status}  {profile}  剩余 {ttl}",
+      "empty": "没有匹配的沙箱。",
+      "more": "还有更多：/sbm ls {status} {page}"
+    },
+    "info": {
+      "title": "沙箱 {id}",
+      "alias": "别名：{alias}",
+      "status": "状态：{status}，Profile：{profile}",
+      "cargo": "工作区：{cargo}",
+      "capabilities": "能力：{capabilities}",
+      "expires": "TTL 剩余：{ttl}",
+      "idle": "空闲回收：{idle}",
+      "container": "· 容器 {name}（{type}）{status} v{version} 健康：{healthy}"
+    },
+    "new": {
+      "created": "已创建 {id}（{alias}）\nProfile：{profile}，状态：{status}，TTL 剩余：{ttl}"
+    },
+    "stop": {
+      "done": "已停止 {id}，当前状态：{status}。工作区数据保留。"
+    },
+    "rm": {
+      "done": "已删除 {id}。"
+    },
+    "ttl": {
+      "done": "已延长 {id}，新的剩余时间为 {ttl}。"
+    },
+    "keepalive": {
+      "done": "已重置 {id} 的空闲计时，当前空闲回收剩余 {idle}。TTL 未改变。"
+    },
+    "profiles": {
+      "title": "Profile（{count} 个）",
+      "line": "· {id}  能力：{capabilities}  空闲 {idle}s",
+      "empty": "没有可用的 Profile。"
+    },
+    "gc": {
+      "status": "GC：{enabled}，运行中：{running}，周期 {interval}s",
+      "done": "GC 完成：清理 {cleaned} 项，错误 {errors} 项，耗时 {duration}ms。"
+    },
+    "umo": "当前会话 UMO：\\n{umo}\\n平台：{platform}\\n把它填入插件配置的 alert_umo 即可让巡检告警发到这个会话。",
+    "history": {
+      "title": "沙箱 {id} 最近执行（共 {total} 条）",
+      "line": "· {time} [{source}] {type} 成功={result} {ms}ms {desc}",
+      "empty": "沙箱 {id} 还没有执行记录。",
+      "source": {
+        "agent": "Agent/其它",
+        "manager": "管理台",
+        "chat": "聊天命令"
+      }
+    }
+  },
+  "error": {
+    "not_found": "资源不存在或当前令牌不可见。",
+    "unauthorized": "认证失败，请检查 Bay Access Token。",
+    "forbidden": "当前令牌权限不足。",
+    "validation_error": "请求参数不合法。",
+    "invalid_path": "路径不合法：必须是相对 /workspace 的路径，且不能包含 ..。",
+    "capability_not_supported": "当前 Profile 不支持 {capability} 能力（可用：{available}）。",
+    "conflict": "状态冲突，操作无法完成。",
+    "sandbox_expired": "沙箱已过期，Bay 不支持复活。",
+    "sandbox_ttl_infinite": "该沙箱 TTL 为无限，无需延长。",
+    "file_not_found": "工作区中不存在该文件。",
+    "quota_exceeded": "超出配额或速率限制。",
+    "session_not_ready": "会话正在启动，请稍后重试。",
+    "ship_error": "Ship 运行时错误。",
+    "timeout": "操作超时。",
+    "internal_error": "内部错误。",
+    "network_error": "无法连接 Bay（{endpoint}）。",
+    "too_large": "内容超出大小限制。",
+    "read_only": "管理器处于只读模式，已拒绝写操作。",
+    "not_configured": "未配置 Bay 访问令牌。",
+    "upload_intent_invalid": "上传令牌无效或已过期。",
+    "upload_chunk_invalid": "分片上传的分片顺序或数量不一致。",
+    "idle_session_requires_confirmation": "回收空闲会话需要显式确认（include_idle=true）。",
+    "job_not_found": "任务不存在或已过期。",
+    "stale_file": "文件已被其他操作修改，请重新打开后保存。",
+    "not_text": "该文件不是 UTF-8 文本，无法在编辑器中打开。"
+  },
+  "hint": {
+    "not_found": "确认 ID 是否正确，或令牌是否属于创建该资源的 owner。",
+    "unauthorized": "在插件配置或 AstrBot 的 Shipyard Neo 设置中填写正确的访问令牌。",
+    "forbidden": "换用具备权限的令牌，或检查 Bay 的 allow_anonymous 配置。",
+    "validation_error": "检查必填项、数值范围与格式。",
+    "invalid_path": "使用相对路径，例如 reports/out.txt。",
+    "capability_not_supported": "改用包含该能力的 Profile，例如 browser-python。",
+    "conflict": "刷新后重试；若资源仍被引用，先解除引用。",
+    "sandbox_expired": "新建一个沙箱，并把工作区指向原 Cargo 以继续使用数据。",
+    "sandbox_ttl_infinite": "该沙箱设置为永不过期，无需操作。",
+    "file_not_found": "刷新目录列表后重试。",
+    "quota_exceeded": "降低并发或稍后重试。",
+    "session_not_ready": "冷启动通常需要数秒，稍后重试即可。",
+    "ship_error": "查看 Bay 日志，确认 Ship 运行时健康。",
+    "timeout": "缩短任务或提高 timeout（上限 300 秒）。",
+    "internal_error": "查看 AstrBot 与 Bay 日志获取 request_id 对应细节。",
+    "network_error": "确认 Bay 已启动、地址可达，Docker 网络与服务名解析正常。",
+    "too_large": "通过下载方式获取大文件，或提高配置中的上限。",
+    "read_only": "在插件配置中关闭只读模式。",
+    "not_configured": "填写 endpoint 与 access_token，或让 credentials.json 可被发现。",
+    "idle_session_requires_confirmation": "确认没有正在运行的 Agent 任务后再把 include_idle 设为 true。",
+    "job_not_found": "任务结果保留 30 分钟，请重新提交。",
+    "stale_file": "重新读取文件后再保存，避免覆盖 Agent 的写入。",
+    "upload_intent_invalid": "上传令牌 5 分钟内有效，请重新选择文件。",
+    "upload_chunk_invalid": "重新选择文件即可重新分片上传；网络中断时请重试。",
+    "not_text": "图片、压缩包、可执行文件等请下载后用本地工具打开。"
+  },
+  "alert": {
+    "header": "Shipyard Neo 巡检（{time}）发现 {count} 条告警",
+    "ttl": "{count} 个沙箱将在 {minutes} 分钟内到期：{items}",
+    "idle": "{count} 个沙箱长时间空闲：{items}",
+    "health": "{count} 个沙箱容器健康异常：{items}",
+    "gc": "GC 状态查询失败：{detail}"
+  },
+  "cmdext": {
+    "usage_shell": "用法：/sbsh <命令>\\n在当前会话的沙箱里执行 shell，例如 /sbsh ls -la",
+    "usage_python": "用法：/sbpy <代码>\\n在当前会话的沙箱里执行 Python，例如 /sbpy print(1+1)",
+    "no_binding": "当前会话还没有可用的沙箱。先让 Agent 在本会话里使用一次沙箱（例如让它执行一条命令），然后重试。",
+    "not_ready": "当前会话的沙箱还没就绪（booter={booter}）。稍等再试，或检查 Bay 日志。",
+    "header": "{status} {kind} · exit {code} · {ms}ms · {sandbox}",
+    "ok": "✓ 成功",
+    "failed": "✗ 失败",
+    "empty": "(无输出)",
+    "truncated": "…（另有 {count} 字符未显示；完整内容请看控制台执行历史）"
+  }
+}

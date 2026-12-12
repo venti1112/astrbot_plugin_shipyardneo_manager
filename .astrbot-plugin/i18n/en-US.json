@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "display_name": "Shipyard Neo Sandbox Manager",
+    "short_desc": "Operate Bay sandboxes visually: workspace, execution, Cargo, GC.",
+    "desc": "Provides an operations console and /sbm commands for Shipyard Neo (Bay): inspect and reclaim sandboxes, browse and edit workspace files, submit Python/Shell executions, manage Cargo and profiles, trigger GC, and keep a local alias ledger with an audit trail."
+  },
+  "views": {
+    "console": {
+      "title": "Sandbox Manager",
+      "description": "Sandbox, workspace, execution, storage, and operations panel"
+    }
+  },
+  "config": {
+    "endpoint": {
+      "description": "Bay API endpoint",
+      "hint": "Leave empty to reuse AstrBot's Shipyard Neo endpoint, then fall back to http://127.0.0.1:8114."
+    },
+    "access_token": {
+      "description": "Bay access token",
+      "hint": "Leave empty to use AstrBot's config, then credentials.json."
+    },
+    "default_profile": {
+      "description": "Default profile"
+    },
+    "default_ttl": {
+      "description": "Default TTL (seconds)",
+      "hint": "0 means never expires."
+    },
+    "request_timeout": {
+      "description": "Request timeout (seconds)"
+    },
+    "connect_timeout": {
+      "description": "Connect timeout (seconds)"
+    },
+    "page_size": {
+      "description": "Page size"
+    },
+    "max_text_kb": {
+      "description": "Text editor limit (KB)"
+    },
+    "max_upload_mb": {
+      "description": "Upload limit (MB)"
+    },
+    "read_only": {
+      "description": "Read-only mode",
+      "hint": "When enabled, the console and commands only allow queries."
+    },
+    "default_locale": {
+      "description": "Default locale"
+    },
+    "instances": {
+      "description": "Multi-instance config (compatibility)",
+      "hint": "Prefer Settings → Instances in the plugin page. This JSON array remains for compatibility/presets: [{\"id\":\"local\",\"label\":\"local\",\"endpoint\":\"http://...\",\"access_token\":\"...\"}]. Leave empty to use discovery and a single instance."
+    },
+    "janitor_enabled": {
+      "description": "Enable background inspection",
+      "hint": "Read-only inspection; never deletes sandboxes automatically."
+    },
+    "janitor_interval": {
+      "description": "Inspection interval (seconds)"
+    },
+    "alert_umo": {
+      "description": "Alert target session UMO",
+      "hint": "Leave empty to show alerts only on the Operations page."
+    },
+    "alert_ttl_seconds": {
+      "description": "TTL warning threshold (seconds)"
+    },
+    "alert_idle_seconds": {
+      "description": "Idle orphan threshold (seconds)"
+    },
+    "alert_cooldown_seconds": {
+      "description": "Alert cooldown (seconds)"
+    },
+    "audit_max_mb": {
+      "description": "Audit log limit (MB)"
+    }
+  },
+  "source": {
+    "plugin": "Plugin instances",
+    "plugin_legacy": "Plugin endpoint",
+    "astrbot": "AstrBot sandbox config",
+    "credentials": "credentials.json",
+    "default": "Built-in default",
+    "panel": "Panel-managed"
+  },
+  "tokenSource": {
+    "plugin": "Plugin config",
+    "astrbot": "AstrBot config",
+    "credentials": "credentials.json",
+    "none": "Not configured",
+    "panel": "Panel config"
+  }
+}

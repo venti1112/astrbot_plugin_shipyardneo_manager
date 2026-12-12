@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "display_name": "Shipyard Neo 沙箱管理器",
+    "short_desc": "可视化运维 Bay 沙箱：工作区、执行、Cargo、GC。",
+    "desc": "为 Shipyard Neo（Bay）提供管理控制台与 /sbm 命令：查看与回收沙箱、浏览和编辑工作区文件、提交 Python/Shell 执行、管理 Cargo 与 Profile、触发 GC，并带有本地别名台账与审计日志。"
+  },
+  "views": {
+    "console": {
+      "title": "沙箱管理器",
+      "description": "沙箱、工作区、执行、存储与运维面板"
+    }
+  },
+  "config": {
+    "endpoint": {
+      "description": "Bay API 地址",
+      "hint": "留空时自动使用 AstrBot「Shipyard Neo」配置中的地址，再回退到 http://127.0.0.1:8114。"
+    },
+    "access_token": {
+      "description": "Bay 访问令牌",
+      "hint": "留空时依次使用 AstrBot 配置与 credentials.json。"
+    },
+    "default_profile": {
+      "description": "默认 Profile"
+    },
+    "default_ttl": {
+      "description": "默认 TTL（秒）",
+      "hint": "0 表示永不过期。"
+    },
+    "request_timeout": {
+      "description": "请求超时（秒）"
+    },
+    "connect_timeout": {
+      "description": "连接超时（秒）"
+    },
+    "page_size": {
+      "description": "每页条数"
+    },
+    "max_text_kb": {
+      "description": "文本编辑器上限（KB）"
+    },
+    "max_upload_mb": {
+      "description": "上传上限（MB）"
+    },
+    "read_only": {
+      "description": "只读模式",
+      "hint": "开启后控制台与命令只允许查询。"
+    },
+    "default_locale": {
+      "description": "默认语言"
+    },
+    "instances": {
+      "description": "多实例配置（兼容）",
+      "hint": "推荐在插件「设置 → 实例管理」中图形化配置；此处 JSON 数组保留作为兼容/预置：[{\"id\":\"local\",\"label\":\"本机\",\"endpoint\":\"http://...\",\"access_token\":\"...\"}]。留空则使用自动发现与单一实例。"
+    },
+    "janitor_enabled": {
+      "description": "启用后台巡检",
+      "hint": "只读巡检，不会自动删除沙箱。"
+    },
+    "janitor_interval": {
+      "description": "巡检周期（秒）"
+    },
+    "alert_umo": {
+      "description": "告警推送会话 UMO",
+      "hint": "留空则只在「运维」页展示告警。"
+    },
+    "alert_ttl_seconds": {
+      "description": "TTL 预警阈值（秒）"
+    },
+    "alert_idle_seconds": {
+      "description": "空闲孤儿阈值（秒）"
+    },
+    "alert_cooldown_seconds": {
+      "description": "同类告警冷却（秒）"
+    },
+    "audit_max_mb": {
+      "description": "审计日志上限（MB）"
+    }
+  },
+  "source": {
+    "plugin": "插件 instances",
+    "plugin_legacy": "插件 endpoint",
+    "astrbot": "AstrBot 沙箱配置",
+    "credentials": "credentials.json",
+    "default": "内置默认",
+    "panel": "面板托管"
+  },
+  "tokenSource": {
+    "plugin": "插件配置",
+    "astrbot": "AstrBot 配置",
+    "credentials": "credentials.json",
+    "none": "未配置",
+    "panel": "面板配置"
+  }
+}

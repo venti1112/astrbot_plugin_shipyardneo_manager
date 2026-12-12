@@ -1,0 +1,31 @@
+name: astrbot_plugin_shipyardneo_manager
+author: venti1112
+version: "1.0.0"
+desc: |-
+  Shipyard Neo（Bay）沙箱管理器：为 AstrBot 提供可视化运维控制台与 /sbm 命令，
+  支持沙箱巡检与回收、工作区文件浏览编辑、Python/Shell 执行、Cargo 与 Profile 管理、
+  GC 触发，以及本地别名台账与审计日志。
+display_name: Shipyard Neo 沙箱管理器
+short_desc: 可视化运维 Bay 沙箱：工作区、执行、Cargo、GC。
+repo: https://github.com/venti1112/astrbot_plugin_shipyardneo_manager
+category: integration
+
+tags:
+  - sandbox
+  - shipyard
+  - manager
+  - bay
+  - ops
+
+astrbot_version: ">=4.30.0,<5"
+
+links:
+  homepage: https://github.com/venti1112/astrbot_plugin_shipyardneo_manager
+  issues: https://github.com/venti1112/astrbot_plugin_shipyardneo_manager/issues
+
+views:
+  - name: console
+    target: plugin_page
+    title: 沙箱管理器
+    description: 沙箱、工作区、执行、存储与运维面板
+    version: 1
