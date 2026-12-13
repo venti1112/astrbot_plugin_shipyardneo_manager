@@ -15,7 +15,7 @@ export async function render(root, ctx) {
   );
   const timeout = el("input", { type: "number", min: "1", max: "300", value: "60" });
   const description = el("input", { type: "text", placeholder: "可选：这次执行做了什么" });
-  const editor = el("textarea", { rows: "8", spellcheck: "false" }, "goto https://example.com");
+  const editor = el("textarea", { rows: "8", spellcheck: "false" });
   const output = el("div", { class: "console" }, "尚未执行。");
   const jobMeta = el("div", { class: "hint" });
   const capabilityHint = el("div", { class: "hint" });
@@ -115,11 +115,6 @@ export async function render(root, ctx) {
   }
 
   picker.addEventListener("change", updateCapability);
-
-  mode.addEventListener("change", () => {
-    editor.value =
-      mode.value === "batch" ? "goto https://example.com\nscreenshot" : "goto https://example.com";
-  });
 
   async function poll(jobId) {
     if (pollTimer) clearTimeout(pollTimer);
