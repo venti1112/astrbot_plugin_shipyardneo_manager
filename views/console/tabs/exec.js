@@ -15,7 +15,7 @@ export async function render(root, ctx) {
   const timeout = el("input", { type: "number", min: "1", max: "300", value: "30" });
   const description = el("input", { type: "text", placeholder: "可选：这次执行做了什么" });
   const tags = el("input", { type: "text", placeholder: "可选：tag1,tag2" });
-  const editor = el("textarea", { rows: "10", spellcheck: "false" }, "print('hello from shipyard neo')");
+  const editor = el("textarea", { rows: "10", spellcheck: "false" });
   const output = el("div", { class: "console" }, "尚未执行。");
   const jobMeta = el("div", { class: "hint" });
   const historyBody = el("div", { class: "card" });
@@ -42,10 +42,6 @@ export async function render(root, ctx) {
 
   historyType.addEventListener("change", () => loadHistory());
   historySource.addEventListener("change", () => loadHistory());
-
-  mode.addEventListener("change", () => {
-    editor.value = mode.value === "python" ? "print('hello from shipyard neo')" : "ls -la";
-  });
 
   async function poll(jobId) {
     if (pollTimer) clearTimeout(pollTimer);
